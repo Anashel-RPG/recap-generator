@@ -1,0 +1,22 @@
+name: Propose a stat
+description: An idea for a new number in the recap
+title: "Stat: "
+body:
+  - type: input
+    id: number
+    attributes:
+      label: What does it count?
+      placeholder: Times the AI said "Great question"
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: How can a program find it?
+      description: The exact words, or the kind of message. The program never has to understand a conversation.
+    validations:
+      required: true
+  - type: textarea
+    id: line
+    attributes:
+      label: What could the slide say?

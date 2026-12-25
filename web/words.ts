@@ -1,0 +1,18 @@
+export const words = {
+  drop: "Drop recap.json here",
+  close: "Close",
+  play: "Play",
+  again: "Play again",
+  lost: "This recap does not exist",
+  home: "Home",
+  sample: "Example",
+  invented: "Charlie and these numbers are invented.",
+  yours: "Make yours",
+  guess: "Guess the answer",
+  save: "Save picture",
+  before: "Back",
+  after: "Next",
+  category: (letter: string) => `Category ${letter}, one of 20 couples`,
+  share: "Share",
+  shared: "Link copied",
+};

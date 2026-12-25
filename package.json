@@ -1,0 +1,31 @@
+{
+  "name": "recap-generator",
+  "description": "A funny year in review of you and your AI, from one prompt",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "npm run build && wrangler dev",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p web/tsconfig.json",
+    "test": "node --test --test-timeout=180000 --test-force-exit test/*.test.mjs",
+    "check": "npm run build && npm run typecheck && npm test",
+    "cards": "node scripts/cards.mjs",
+    "deploy": "npm run check && wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@fontsource-variable/manrope": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@fontsource/bagel-fat-one": "^5.3.1",
+    "@fontsource/dela-gothic-one": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "miniflare": "^5.20261217.1",
+    "playwright-core": "^1.56.0",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

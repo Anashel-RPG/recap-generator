@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17132e">
+<title>Year recap</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{{FAT}}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{CSS}}">
+<script type="module" src="{{PLAY}}"></script>
+</head>
+<body>
+<main class="app recap front">
+  <section class="side">
+    <h1 id="title">&nbsp;</h1>
+    <p class="when"><span id="when"></span></p>
+    <p class="lead" id="lead"></p>
+    <div class="tease" id="tease"></div>
+    <div class="act"><button class="go big" id="play" hidden></button></div>
+    <footer>
+      <div class="row"><button class="go second" id="share" hidden></button><button class="go second" id="save" hidden></button><a class="go second" id="home" href="/"></a></div>
+      <p id="note" role="status"></p>
+    </footer>
+  </section>
+  <section class="wall" id="wall"></section>
+</main>
+<div class="show" id="show" hidden>
+  <div class="stage" id="stage"></div>
+  <canvas id="pane"></canvas>
+  <p class="fact" id="fact"></p>
+  <div class="quiz" id="quiz" hidden><h2 id="quiz-ask"></h2><div class="row" id="guess"></div></div>
+  <div class="graph" id="graph"></div>
+  <section class="pair" id="pair" hidden>
+    <i class="ink"></i><i class="foam"></i><i class="sea" id="sea"></i>
+    <div class="told" id="told"><p class="tag" id="tag"></p><h2 id="pair-name"></h2><p id="pair-text"></p><canvas id="radar"></canvas><div class="row"><button class="go second" id="share-end" hidden></button><button class="go second" id="save-end"></button><a class="go second" id="yours" href="/"></a><button class="go second" id="again"></button></div></div>
+  </section>
+  <nav class="marks" id="marks"></nav>
+  <div class="hand" id="hand"><button class="round" id="stop"></button></div>
+  <div class="steps"><button class="round" id="before"></button><button class="round" id="after"></button></div>
+  <div class="foot" id="foot"><p class="chip says" id="chip"></p></div>
+</div>
+<dialog id="ask"><div><p id="ask-word"></p><div class="row"><button class="go" id="ask-yes"></button><button class="quiet" id="ask-no"></button></div></div></dialog>
+</body>
+</html>
