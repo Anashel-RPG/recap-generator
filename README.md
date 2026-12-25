@@ -6,7 +6,9 @@ A funny year in review of you and your AI, from one prompt.
 
 **Make yours:** https://recap.lifeandlogic.ai
 
-**See mine:** https://recap.lifeandlogic.ai/r/b2xm4ywwpe6c82pk
+**See mine:** https://recap.lifeandlogic.ai/r/mgmiimrus5isnivb
+
+[![My own last slide: a robot and a bulldog under one blanket, named An old couple, with 1,635 kind words and 415 swear words](docs/anashel.jpg)](https://recap.lifeandlogic.ai/r/mgmiimrus5isnivb)
 
 You paste a prompt in your AI. It counts your year on your own computer and saves a small file. You drop the file on the site and it plays: how many prompts you sent, how many times you swore, how many times your AI told you it was fixed. The last slide says which of twenty couples the two of you are.
 
@@ -154,7 +156,7 @@ For a new language, copy `en.json`, translate it, and add its code to the two li
 | `scripts/build.mjs` | Builds the site in `dist/` |
 | `scripts/cards.mjs` | Draws the cards again after a change to a couple. It needs Chrome |
 
-Charlie and all the numbers in these pictures are invented.
+Charlie is invented, with all the numbers in these pictures. The picture under **See mine** shows my real year.
 
 ## Licence
 

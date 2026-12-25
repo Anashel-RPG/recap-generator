@@ -120,8 +120,9 @@ export function check(input: unknown): { counts: Counts | null; faults: string[]
   closed(lines, TRENDS, "trend");
   const long = Array.isArray(lines.prompts) ? lines.prompts.length : 0;
   if (Object.keys(lines).length && !long) bad("trend.prompts is missing. It is the list of prompts for each week or month.");
-  if (long && since && until && input.unit === "month" && long !== until - since + 1) bad(`trend.prompts must have ${until - since + 1} numbers, one for each month from since to until, and it has ${long}.`);
+  if (long && since && until && input.unit === "month" && long !== until - since + 1) bad(`trend.prompts must have ${until - since + 1} numbers, one for each month from since to until, and it has ${long}. Write 0 for a month without any.`);
   if (long && days && input.unit === "week" && long > Math.ceil(days / 7)) bad(`trend.prompts has ${long} weeks, and ${days} days hold ${Math.ceil(days / 7)} at most.`);
+  if (long && days && input.unit === "week" && long < Math.floor(days / 7)) bad(`trend.prompts must have ${Math.floor(days / 7)} numbers, one for each block of seven days, and it has ${long}. Write 0 for a week without any.`);
   for (const k of TRENDS) {
     if (lines[k] === undefined) continue;
     const v = list(lines[k], `trend.${k}`, 53);

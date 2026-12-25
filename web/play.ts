@@ -202,7 +202,7 @@ async function save() {
   const made = poster(s, w.category(s.letter!), shot?.view, color(i), location.host, counts!.name);
   const blob = await new Promise<Blob | null>((done) => made.toBlob(done, "image/png"));
   if (!blob) return;
-  const file = new File([blob], `recap-${counts!.year}-${s.key}.png`, { type: "image/png" });
+  const file = new File([blob], `my-year-with-ai-${counts!.year}.png`, { type: "image/png" });
   if (touch.matches && navigator.canShare?.({ files: [file] })) return void (await navigator.share({ files: [file] }).catch(() => null));
   const a = make("a");
   a.href = URL.createObjectURL(file);

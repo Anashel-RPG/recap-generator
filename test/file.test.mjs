@@ -45,6 +45,16 @@ test("each mistake has its own sentence, and names its place", () => {
   assert.ok(check(file({ total: Object.fromEntries(Array.from({ length: 500 }, (_, i) => [`x${i}`, 1])) })).faults.length <= 40);
 });
 
+test("an empty month or week stays in the lists as a zero", () => {
+  const months = [40, 30, 20, 20, 10, 5, 10, 0, 20, 30, 60, 90];
+  const year = (prompts) => file({ since: 1, until: 12, days: 360, unit: "month", trend: { prompts } });
+  assert.deepEqual(check(year(months)).faults, []);
+  assert.equal(check(year(months)).counts.trend.prompts[7], 0);
+  assert.deepEqual(check(year(months.filter(Boolean))).faults, ["trend.prompts must have 12 numbers, one for each month from since to until, and it has 11. Write 0 for a month without any."]);
+  assert.deepEqual(check(file({ trend: { prompts: [60, 0, 0, 3, 0, 70] } })).faults, []);
+  assert.deepEqual(check(file({ trend: { prompts: [60, 3, 70] } })).faults, ["trend.prompts must have 6 numbers, one for each block of seven days, and it has 3. Write 0 for a week without any."]);
+});
+
 test("one wrong field gives one sentence", () => {
   for (const wrong of [total({ words: "a lot" }), file({ days: 0 }), file({ unit: 4 }), best({ run: 1.5 }), file({ swearing: [["Damn", 3]] })]) assert.equal(check(wrong).faults.length, 1, check(wrong).faults.join(" | "));
 });

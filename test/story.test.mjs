@@ -22,7 +22,7 @@ const people = {
   "a new count": fresh(),
   "a new count of one month": fresh({ since: 12, until: 12, days: 31, trend: { prompts: [60, 90, 120, 150] }, runs: [[75, 12]], swearing: [["damn", 30]] }),
   "somebody never told it was still there": fresh({ total: { ...fresh().total, still: 0, swears: 1 }, trend: {}, swearing: [["damn", 1]] }),
-  "a year of agents": fresh({ since: 1, days: 365, total: { ...fresh().total, prompts: 80_000, words: 900_000, back: 48_000_000, claims: 9000, still: 4000 }, best: { ...fresh().best, day: 3000, dayMonth: 5, longest: 90_000, run: 9000 }, runs: [[9000, 2], [8000, 3]] }),
+  "a year of agents": fresh({ since: 1, days: 365, unit: "month", trend: { prompts: [900, 0, 2000, 4000, 9000, 7000, 0, 8000, 9000, 10_000, 14_000, 16_100], swears: [1, 0, 0, 2, 1, 0, 0, 3, 1, 1, 2, 4], praise: flat(1, 12), manners: flat(1, 12) }, total: { ...fresh().total, prompts: 80_000, words: 900_000, back: 48_000_000, claims: 9000, still: 4000 }, best: { ...fresh().best, day: 3000, dayMonth: 5, longest: 90_000, run: 9000 }, runs: [[9000, 2], [8000, 3]] }),
   "one message": { format: 2, year: 2026, since: 12, until: 12, days: 1, unit: "week", total: { prompts: 1 } },
   "a light user": counts({ total: { prompts: 40, words: 900, back: 30000, swears: 0, praise: 6 }, trend: { prompts: [4, 0, 9, 3, 20, 4] }, best: { day: 9, dayMonth: 12, longest: 61 }, code: [], cast: [["GPT-6.3 Astra", 40]] }),
   "somebody who stopped": counts({ trend: { prompts: [300, 200, 150, 80, 40, 30], swears: [14, 9, 4, 2, 1, 0], manners: [30, 9, 8, 7, 3, 3], praise: [40, 20, 14, 9, 4, 3] } }),

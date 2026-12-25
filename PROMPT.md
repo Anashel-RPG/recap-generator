@@ -79,7 +79,7 @@ Wait for my answer. Read older copies where they are, and never restore or copy 
 
 ## 5. Test, then count
 
-Before you run on my history, test the program on a small history you invent, with answers you know in advance: a repeated prompt, a copy in two sources, a tool result, a helper, a skipped word and a broken line, for each source I have. Fix the program until every answer matches.
+Before you run on my history, test the program on a small history you invent, with answers you know in advance: a repeated prompt, a copy in two sources, a tool result, a helper, a skipped word and a broken line, for each source I have, and one month without any prompt between two others. Fix the program until every answer matches.
 
 Small and capital letters are the same. Count every time a word appears, except where it says otherwise. When I write in another language, use its own words for the same thing. Every number counts the range, and nothing outside it.
 
@@ -103,7 +103,7 @@ Small and capital letters are the same. Count every time a word appears, except 
 | `total.code` | lines you and your helpers added to files with your tools for writing and editing, when the edit succeeded, without empty lines and without what shell commands wrote, in programming language files only. HTML, CSS and SQL count. Markdown, JSON, YAML and plain text don't |
 | `total.stops` | times I stopped you in the middle of your work: `[Request interrupted` in Claude Code, `turn_aborted` in Codex |
 | `total.ones` | prompts of one word only |
-| `trend.prompts`, `trend.swears`, `trend.praise`, `trend.manners` | the same counts, by month or by week as `unit` says, oldest first. Months: one number for each month from `since` to `until`, and 0 for a month without any. Weeks: blocks of seven days that end on the last day, without an incomplete first block. The four lists have the same length |
+| `trend.prompts`, `trend.swears`, `trend.praise`, `trend.manners` | the same counts, by month or by week as `unit` says, oldest first. Months: one number for each month from `since` to `until`. Weeks: blocks of seven days that end on the last day, without an incomplete first block. **A month or a week without any is 0, and it keeps its place.** Start each list full of zeros, then add. From January to December, each of the four lists has 12 numbers, even when August is empty |
 | `best.day`, `best.dayMonth` | prompts on my busiest day, and the month of that day |
 | `best.dayTogether` | on that day, the most conversations where I sent a prompt within the same 60 minutes |
 | `best.longest` | words in my longest prompt |
@@ -115,7 +115,7 @@ Small and capital letters are the same. Count every time a word appears, except 
 | `code` | the four languages with the most lines, each as `["Python", lines]`, with the usual name of the language: TypeScript, C++, C#, Shell |
 | `cast` | the six models that answered me the most, each as `["Opus 5.6", messages]`: messages that have text, with the model recorded on them. Leave out `<synthetic>`, and never guess a model |
 
-Every number comes from the program. If one can't be counted, leave its field out. Never guess, and never write 0 in its place.
+Every number comes from the program. If a number can't be counted, leave its field out, and never guess. An empty month in a `trend` list was counted, so its 0 stays.
 
 ## 6. Show me what you found
 
@@ -137,7 +137,7 @@ The file has this shape, and no other field:
 
 Every number is a whole number. The exact rules are at {{SITE}}/recap.schema.json, and opening that address sends nothing about me. Before you finish, check these:
 
-1. Each list of `trend` adds up to its total, or to a little less when a first week was left out.
+1. Each list of `trend` has one number for every month from `since` to `until`, or for every week, zeros included. It adds up to its total, or to a little less when a first week was left out.
 2. `swearing` adds up to `total.swears` or less, and `short` to `total.ones` or less.
 3. `best.day` is not higher than `total.prompts`, and `best.longest` is not higher than `total.words`.
 4. `best.dayMonth` is a month from `since` to `until`.
