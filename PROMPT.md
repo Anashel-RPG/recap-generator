@@ -41,7 +41,7 @@ Activity only, used to find missing months and never added to a count:
 - `claude-code-sessions/` under the Claude app folder: the field `createdAt` only.
 - `~/.claude.json`: the field `firstStartTime` only.
 
-Then ask me one question: do I have older copies of these folders (an old computer, a backup drive, a cloud archive) or an export of my account? Chats from the web and the phone are found only in an export: in Claude or ChatGPT, Settings, then Export data; for Gemini, Google Takeout. Wait for my answer. Read older copies where they are, and never restore or copy over anything. If records go back before {{YEAR}}, tell me, because I may ask for a second file for an earlier year.
+Then ask me one question: do I have older copies of these folders (an old computer, a backup drive, a cloud archive) or an export of my account? Chats from the web, the phone and the desktop chat apps are found only in an export: in Claude, Settings, Privacy, Export data; in ChatGPT, Settings, Data controls, Export data; for Gemini, Google Takeout. An export arrives by email and can take days, so offer to count this computer now. Wait for my answer. Read older copies where they are, and never restore or copy over anything. If records go back before {{YEAR}}, tell me, because I may ask for a second file for an earlier year.
 
 ## 3. What counts
 

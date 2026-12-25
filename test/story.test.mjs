@@ -223,7 +223,9 @@ test("a shared link says whole sentences and has its picture, for every kind of 
 });
 
 test("the first page shows four totals", () => {
-  assert.deepEqual(teasers(fresh()), [["210", "Times the AI said “It’s fixed”"], ["30", "Total swear words"], ["150", "Total kind words"], ["31", "Total one-word prompts"]]);
+  assert.deepEqual(teasers(fresh()), [["210", "Times the AI said “It’s fixed”"], ["30", "Total swear words"], ["150", "Total kind words"], ["40", "Times the AI said sorry"]]);
+  const { sorry, ...rest } = fresh().total;
+  assert.deepEqual(teasers(fresh({ total: rest }))[3], ["31", "Total one-word prompts"]);
   const few = fresh({ total: { prompts: 12, swears: 0 } });
   assert.deepEqual(teasers(few), [["12", "Total prompts"]]);
   for (const c of [fresh(), counts(), example]) assert.ok(teasers(c).every(([value, name]) => value !== "0" && name.length < 32 && !/your|claude/i.test(name)));

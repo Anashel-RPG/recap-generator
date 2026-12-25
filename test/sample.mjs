@@ -7,5 +7,5 @@ export const counts = (more = {}) => ({
 });
 export const fresh = (more = {}) => {
   const old = counts();
-  return { ...old, total: { ...old.total, claims: 210, still: 14, ones: 31 }, best: { ...old.best, runUsual: 6, dayTogether: 4 }, short: [["go", 14], ["yes", 6]], runs: [[75, 12], [60, 12], [41, 11]], swearing: [["damn", 18], ["shit", 9], ["crap", 3]], ...more };
+  return { ...old, total: { ...old.total, claims: 210, still: 14, sorry: 40, ones: 31 }, best: { ...old.best, runUsual: 6, dayTogether: 4 }, short: [["go", 14], ["yes", 6]], runs: [[75, 12], [60, 12], [41, 11]], swearing: [["damn", 18], ["shit", 9], ["crap", 3]], ...more };
 };

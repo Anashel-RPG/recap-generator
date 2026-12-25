@@ -31,10 +31,13 @@ Paste it in an AI that can run a program on your computer, such as Claude Code, 
 
 | Where you talk to your AI | Where the prompt finds it |
 |---|---|
-| Claude Code, the Claude app, Codex, Gemini CLI | On your computer, by itself |
+| Claude Code, Codex, Gemini CLI, and the Claude app's Code and Cowork sessions | On your computer, by itself |
 | Cursor, VS Code | On your computer, when your AI can tell your messages from the rest |
-| Claude or ChatGPT, on the web or your phone | In an export: **Settings**, then **Export data** |
-| Gemini, on the web or your phone | In an export from [Google Takeout](https://takeout.google.com) |
+| Claude chats, on the web, your phone or in the app | In an export: **Settings**, **Privacy**, **Export data** |
+| ChatGPT chats, on the web, your phone or in the app | In an export: **Settings**, **Data controls**, **Export data** |
+| Gemini chats, on the web or your phone | In an export from [Google Takeout](https://takeout.google.com) |
+
+An export arrives by email and can take a few days. You can count your computer now and make another recap later.
 
 It asks you one question: do you have an older computer, a backup or an export to add? Tell it where the files are, and it reads them there. It never asks you to upload your history.
 
@@ -69,7 +72,7 @@ A recap is public once you generate it. Your label can be anything, so please do
 
 ### On your computer
 
-You need [Node](https://nodejs.org) 22 or newer.
+You need [Node](https://nodejs.org) 22.19 or newer.
 
 ```bash
 git clone https://github.com/Anashel-RPG/recap-generator.git
@@ -90,7 +93,7 @@ It runs on [Cloudflare Workers](https://developers.cloudflare.com/workers/) with
    npx wrangler login
    ```
 
-2. If you have a domain on Cloudflare, write it in `wrangler.toml`, on the `routes` line. Without one, the site gets a `workers.dev` address and works the same, only slower, because Cloudflare keeps no cache there.
+2. If you have a domain on Cloudflare, write it in `wrangler.toml`, on the `routes` line, and remove the `#` in front of that line. Without one, the site gets a `workers.dev` address and works the same, only slower, because Cloudflare keeps no cache there.
 
 3. Check everything and put it online:
 
@@ -102,7 +105,7 @@ The prompt and every link use the address of your own site.
 
 ### Before you share your address
 
-This copy accepts ten uploads a minute and thirty a day from one connection, and 10,000 a day from everybody (`src/door.ts`). It publishes any label that people type, and it has no delete button. Add both before you open your site to strangers. Mine has more protection against spam, and I left that part out of this repo.
+This copy accepts ten uploads a minute from one connection (`wrangler.toml`), thirty a day from one connection and 10,000 a day from everybody (`src/door.ts`). It publishes any label that people type, and it has no delete button. Add a filter for the labels and a delete button before you open your site to strangers.
 
 ## Propose a stat
 
