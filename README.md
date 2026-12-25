@@ -27,7 +27,7 @@ I put the whole site here so you can run it yourself if I close mine one day.
 
 Press **Copy the prompt** on [the site](https://recap.lifeandlogic.ai). Copy it from there, because the site fills in the year and the word lists.
 
-Paste it in an AI that can run a program on your computer, such as Claude Code, the Claude app, Codex, Gemini CLI, Cursor or VS Code. It writes a small program, tests it on an invented history, then counts yours.
+Paste it in an AI that can run a program on your computer, such as Claude Code, the Claude app, Codex, Gemini CLI, Cursor or VS Code. It writes a small program, tests it on an invented history, then counts yours. When your AI can launch helper agents, the prompt puts several of them to work at the same time.
 
 | Where you talk to your AI | Where the prompt finds it |
 |---|---|
@@ -39,7 +39,7 @@ Paste it in an AI that can run a program on your computer, such as Claude Code, 
 
 An export arrives by email and can take a few days. You can count your computer now and make another recap later.
 
-It asks you one question: do you have an older computer, a backup or an export to add? Tell it where the files are, and it reads them there. It never asks you to upload your history.
+It stops once, to show you which months it found and ask two things: do you have an older computer, a backup or an export to add, and which months do you want to keep? Claude Code deletes its conversations after 30 days, so a year can have holes. It reads your files where they are, and it never asks you to upload your history.
 
 You get a file named `recap.json` in your Downloads folder.
 

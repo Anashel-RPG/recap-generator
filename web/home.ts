@@ -177,12 +177,14 @@ async function copy(button: HTMLElement, text: string, after: string) {
   button.textContent = w.copied;
   setTimeout(() => (button.textContent = after), 1800);
 }
-$("copy").addEventListener("click", () =>
-  copy($("copy"), prompt, w.copy).catch(() => {
-    location.hash = "prompt";
-    getSelection()?.selectAllChildren($("prompt"));
-  }),
-);
+for (const id of ["copy", "take"]) {
+  $(id).addEventListener("click", () =>
+    copy($(id), prompt, w.copy).catch(() => {
+      location.hash = "prompt";
+      getSelection()?.selectAllChildren($("prompt"));
+    }),
+  );
+}
 $("correction").addEventListener("click", () => {
   const text = ["The site refused recap.json. Correct these points in the file and save it again:", ...faults.map((f) => `- ${f}`), `Take each number from your program, and leave out a field you can't count. The exact rules: ${location.origin}/recap.schema.json`].join("\n");
   void copy($("correction"), text, w.correction).catch(() => null);

@@ -90,7 +90,9 @@ dialog .found li { list-style: none; margin: 0 0 8px; }
 .tongues a { display: block; padding: 8px 14px; border-radius: 16px; color: var(--paper); font-weight: 700; text-decoration: none; white-space: nowrap; break-inside: avoid; }
 .tongues a:hover, .tongues a:focus-visible, .tongues a[aria-current] { background: var(--sun); color: var(--ink); }
 .reader { position: absolute; inset: 0; background: var(--paper); overflow: hidden; display: grid; grid-template-rows: auto 1fr; justify-items: start; gap: 20px; padding: 24px 0 0 40px; }
-.reader pre { width: 100%; height: 100%; min-height: 0; overflow: auto; padding: 0 40px 40px 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 500 16px/1.55 ui-monospace, Menlo, Consolas, monospace; }
+.reader pre { width: 100%; height: 100%; min-height: 0; overflow: auto; padding: 0 40px 132px 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 500 16px/1.55 ui-monospace, Menlo, Consolas, monospace; }
+
+.take { position: absolute; left: 50%; bottom: 28px; translate: -50% 0; min-height: 68px; padding: 0 44px; border-radius: 34px; background: #ff7350; color: var(--ink); font-size: 22px; box-shadow: 0 0 0 4px var(--ink), 0 0 0 10px var(--paper); }
 
 .act { margin-top: clamp(28px, 6vh, 64px); min-height: 84px; display: flex; align-items: center; }
 
@@ -265,6 +267,7 @@ dialog li { display: list-item; list-style: disc; margin: 0 0 8px 22px; overflow
   .home { --big: 44px; }
   .reader { position: fixed; z-index: 2; padding: 20px 0 0 22px; }
   .reader pre { padding-right: 22px; }
+  .take { bottom: calc(22px + env(safe-area-inset-bottom)); min-height: 64px; padding: 0 34px; }
   .recap { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
   .recap .side { flex: none; padding-bottom: 20px; }
   .recap .side footer { padding-top: 14px; }
